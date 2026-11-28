@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>songtide - Native YouTube Music App for Mac with Equalizer and Lyrics</title>
+<meta name="description" content="songtide is a free, open-source YouTube Music app for Mac built with SwiftUI. Enjoy an equalizer, audio visualizer, synced lyrics, a menu bar mini player, widgets, Last.fm scrobbling and Discord Rich Presence.">
+<meta name="keywords" content="songtide, youtube music app for mac, youtube music desktop, swiftui music player, macos equalizer, synced lyrics, menu bar music player, last.fm scrobbler, discord rich presence, audio visualizer, open source music player, youtube music player">
+<meta name="author" content="songtide">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6d28d9">
+<link rel="canonical" href="https://github.com/Markosgabriell38/songtide">
+<meta property="og:type" content="website">
+<meta property="og:title" content="songtide - Native YouTube Music App for Mac">
+<meta property="og:description" content="A free, open-source YouTube Music app for Mac with an equalizer, visualizer, synced lyrics, menu bar mini player, widget, Last.fm and Discord integration.">
+<meta property="og:url" content="https://github.com/Markosgabriell38/songtide">
+<meta property="og:site_name" content="songtide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="songtide - Native YouTube Music App for Mac">
+<meta name="twitter:description" content="Free and open source YouTube Music player for Mac: equalizer, visualizer, synced lyrics, menu bar mini player, widget, Last.fm and Discord Rich Presence.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "songtide",
+  "operatingSystem": "macOS",
+  "applicationCategory": "MultimediaApplication",
+  "description": "Native YouTube Music app for Mac built with SwiftUI, featuring an equalizer, visualizer, synced lyrics, menu bar mini player, widget, Last.fm and Discord Rich Presence.",
+  "url": "https://github.com/Markosgabriell38/songtide",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #f7f6fb;
+    background-image: radial-gradient(circle at 12% 0%, #efe9ff 0%, rgba(247,246,251,0) 55%),
+                      radial-gradient(circle at 88% 8%, #ffe9f4 0%, rgba(247,246,251,0) 50%);
+    color: #1e1b2e;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 22px 64px;
+  }
+  h1 {
+    font-size: 2.45rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    margin: 0 0 18px;
+    color: #17132b;
+  }
+  h1 span.accent {
+    background: linear-gradient(90deg, #6d28d9, #db2777);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  h2 {
+    font-size: 1.55rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+    margin: 52px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e7e3f3;
+    color: #17132b;
+  }
+  h3 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin: 28px 0 8px;
+    color: #2b2344;
+  }
+  p { margin: 0 0 18px; color: #3c3650; }
+  ul, ol { margin: 0 0 20px; padding-left: 24px; }
+  li { margin-bottom: 10px; color: #3c3650; }
+  strong { color: #17132b; }
+  a { color: #6d28d9; }
+  .lead {
+    font-size: 1.16rem;
+    color: #46405c;
+    margin-bottom: 28px;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 17px 34px;
+    border-radius: 14px;
+    background-image: linear-gradient(135deg, #6d28d9 0%, #9333ea 45%, #db2777 100%);
+    color: #ffffff;
+    font-size: 1.08rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    box-shadow: 0 10px 24px rgba(109, 40, 217, 0.28), 0 2px 6px rgba(219, 39, 119, 0.18);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary:hover, .btn-primary:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(109, 40, 217, 0.34), 0 4px 10px rgba(219, 39, 119, 0.22);
+  }
+  .btn-note {
+    display: block;
+    margin-top: 14px;
+    font-size: 0.92rem;
+    color: #6b647f;
+  }
+  .card {
+    background-color: #ffffff;
+    border: 1px solid #ece8f6;
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin: 26px 0;
+    box-shadow: 0 6px 18px rgba(38, 24, 84, 0.06), 0 1px 3px rgba(38, 24, 84, 0.05);
+  }
+  .card h3 { margin-top: 0; }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin: 24px 0 8px;
+  }
+  .feature {
+    background-color: #ffffff;
+    border: 1px solid #ece8f6;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 4px 14px rgba(38, 24, 84, 0.05);
+  }
+  .feature h3 {
+    margin: 0 0 6px;
+    font-size: 1.02rem;
+  }
+  .feature p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #55506b;
+  }
+  .download-card {
+    background-color: #ffffff;
+    border: 1px solid #e4dcf7;
+    border-left: 6px solid #6d28d9;
+    border-radius: 18px;
+    padding: 28px;
+    margin: 26px 0;
+    box-shadow: 0 8px 22px rgba(38, 24, 84, 0.07);
+  }
+  .download-card .btn-primary { margin-top: 8px; }
+  ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+  ol.steps li {
+    position: relative;
+    padding-left: 46px;
+    margin-bottom: 16px;
+  }
+  ol.steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #f1ecfd;
+    color: #6d28d9;
+    font-weight: 700;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .faq-item {
+    background-color: #ffffff;
+    border: 1px solid #ece8f6;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 10px rgba(38, 24, 84, 0.04);
+  }
+  .faq-item h3 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+  }
+  .faq-item p { margin: 0; font-size: 0.96rem; }
+  .callout {
+    background-color: #fbf7ff;
+    border: 1px solid #e9defb;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin: 22px 0;
+    font-size: 0.97rem;
+    color: #4a4363;
+  }
+  footer {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid #e7e3f3;
+    font-size: 0.88rem;
+    color: #6b647f;
+  }
+  footer p { color: #6b647f; font-size: 0.88rem; margin-bottom: 10px; }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .wrap { padding: 34px 16px 48px; }
+    h1 { font-size: 1.9rem; }
+    h2 { font-size: 1.32rem; margin-top: 40px; }
+    .btn-primary { display: block; text-align: center; padding: 16px 20px; }
+    .card, .download-card, .feature { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>🎵 songtide - <span class="accent">Your YouTube Music, Reimagined for Mac</span></h1>
+
+  <p class="lead">songtide is a free, open-source desktop app that brings YouTube Music to your Mac as a real, native application. No browser tabs, no clutter, no subscription fees for the player itself — just your music, a beautiful interface, and the tools to make it sound and feel the way you want.</p>
+
+  <p>
+    <a class="btn-primary" href="https://github.com/Markosgabriell38/songtide">⬇ Download songtide Now</a>
+    <span class="btn-note">Visit this link to download the application. Free forever, no account sign-up required on this page.</span>
+  </p>
+
+  <h2>🎧 What Is songtide?</h2>
+
+  <p>If you listen to YouTube Music on your Mac every day, you already know the problem: it lives in a browser tab, it gets lost behind a dozen other windows, and it never quite feels like part of your computer. songtide fixes that by wrapping YouTube Music in a proper Mac application built with SwiftUI, Apple's modern interface toolkit.</p>
+
+  <p>That means it opens like a normal app from your Applications folder. It has its own icon in your Dock. It behaves like software made by Apple itself — smooth scrolling, native controls, proper keyboard shortcuts, and a window that remembers where you left it. Under the hood it connects to YouTube Music and plays your library, playlists, and recommendations, so everything you have saved already is right there when you sign in.</p>
+
+  <p>songtide is not a paid product, not a trial, and not a "lite" version. It is completely free and open source, which means anyone can look at the code, suggest improvements, or build it themselves. The project is maintained in public on GitHub, and the download link on this page always points to the official source.</p>
+
+  <div class="callout">
+    <strong>A quick note before you download:</strong> songtide is built specifically for Mac computers running macOS. If you are on a Windows PC, open the download link and read the notes on that page before you continue, so you know exactly what is available to you.
+  </div>
+
+  <h2>✨ Features You Will Actually Use</h2>
+
+  <div class="feature-grid">
+    <div class="feature">
+      <h3>🎚️ Built-in Equalizer</h3>
+      <p>Shape the sound to match your headphones, speakers, or room. Boost the bass, tame harsh highs, or save a custom profile for each pair of headphones you own.</p>
+    </div>
+    <div class="feature">
+      <h3>🌈 Audio Visualizer</h3>
+      <p>Watch the music move with a real-time visualizer that reacts to what is playing. Perfect for a second screen, a party, or just making your desk look nicer.</p>
+    </div>
+    <div class="feature">
+      <h3>📝 Synced Lyrics</h3>
+      <p>Follow along with lyrics that light up line by line in time with the song, so you always know where you are — no more guessing or searching in another tab.</p>
+    </div>
+    <div class="feature">
+      <h3>📌 Menu Bar Mini Player</h3>
+      <p>Keep playback controls in your menu bar so you can pause, skip, and check what is playing from anywhere, without hunting for a window.</p>
+    </div>
+    <div class="feature">
+      <h3>🧩 Desktop Widget</h3>
+      <p>See the current track and control playback right from your desktop or Notification Center widget area, at a glance.</p>
+    </div>
+    <div class="feature">
+      <h3>🎵 Last.fm Scrobbling</h3>
+      <p>Connect your Last.fm account and every track you play is logged automatically, so your listening history stays complete and up to date.</p>
+    </div>
+    <div class="feature">
+      <h3>💬 Discord Rich Presence</h3>
+      <p>Show friends exactly what you are listening to on Discord, with song and artist details that update automatically as tracks change.</p>
+    </div>
+    <div class="feature">
+      <h3>🆓 Free and Open Source</h3>
+      <p>No paywall, no ads injected into the player, no hidden fees. The source code is public and anyone can contribute or review it.</p>
+    </div>
+  </div>
+
+  <h2>💾 Download and Install</h2>
+
+  <div class="download-card">
+    <h3>Get songtide from the official page</h3>
+    <p><strong>Visit this link to download the application.</strong> That page is the only official source for songtide, and it is where you will find the current download, release notes, and any updates published by the developer.</p>
+    <p><a class="btn-primary" href="https://github.com/Markosgabriell38/songtide">⬇ Go to the Download Page</a></p>
+  </div>
+
+  <p>Here is the whole process, step by step, in plain language:</p>
+
+  <ol class="steps">
+    <li><strong>Open the download link.</strong> Visit <a href="https://github.com/Markosgabriell38/songtide">https://github.com/Markosgabriell38/songtide</a> in any web browser. This takes you to the official songtide page, where the download is published.</li>
+    <li><strong>Find the download.</strong> Look for the download link or the latest release on that page. It is the file or button that carries the songtide name and the newest version number.</li>
+    <li><strong>Download the file to your computer.</strong> Click it once and let your browser save it. Depending on your browser settings, the file will land in your Downloads folder or you will be asked where to put it.</li>
+    <li><strong>Open what you downloaded.</strong> Go to your Downloads folder and open the songtide item you just saved. If your Mac asks whether you are sure you want to open something downloaded from the internet, confirm that you do.</li>
+    <li><strong>Move the app into your Applications folder.</strong> This is optional but recommended: it keeps songtide with your other apps and makes it easy to find later. Drag the app icon into the Applications folder in Finder.</li>
+    <li><strong>Launch songtide.</strong> Open it from Applications or from Launchpad. The first time it starts it may take a few extra seconds while macOS sets things up.</li>
+    <li><strong>Sign in to YouTube Music.</strong> Inside the app, sign in with your usual YouTube Music account so your playlists, liked songs, and recommendations appear. Your music, your library, nothing changes on your account.</li>
+    <li><strong>Start playing and adjust.</strong> Pick a song, then open the equalizer, turn on the visualizer, and check the lyrics. Everything is adjustable from inside the app.</li>
+  </ol>
+
+  <div class="callout">
+    If your Mac shows a message saying the app cannot be opened because it is from an unidentified developer, that is macOS being cautious about software downloaded from the internet. Open System Settings, go to Privacy &amp; Security, scroll down, and look for the button that allows the app to open. Then try launching songtide again.
+  </div>
+
+  <h2>🖥️ Your First Five Minutes</h2>
+
+  <p>Once songtide is open and you are signed in, take a couple of minutes to set it up the way you like. Nothing here is required, but it makes the app feel much more like yours.</p>
+
+  <ul>
+    <li><strong>Set up the equalizer.</strong> Start with a flat setting and nudge the sliders while a familiar song plays. Small changes go a long way. Save a preset once you find a sound you like.</li>
+    <li><strong>Turn on the visualizer.</strong> Put it on a second monitor or enlarge the window when you want something nice to look at while music plays.</li>
+    <li><strong>Pin the mini player.</strong> Enable the menu bar player so you can control music without switching windows. It is the fastest way to skip a track while you work.</li>
+    <li><strong>Add the widget.</strong> Place the songtide widget on your desktop or in Notification Center so the current track and controls are always one glance away.</li>
+    <li><strong>Check the lyrics panel.</strong> Play a well-known song and watch the lyrics sync. If a track has no lyrics available, that is normal for some content.</li>
+  </ul>
+
+  <h2>🔗 Connect Last.fm and Discord</h2>
+
+  <p>Both integrations are optional and can be switched on or off at any time from the app's settings.</p>
+
+  <h3>Last.fm</h3>
+  <p>Open the settings inside songtide and find the Last.fm section. You will be asked to sign in to your Last.fm account and give permission for songtide to log your plays. Once connected, scrobbling happens automatically in the background — you never have to press a button. Your listening history stays in one place, alongside everything you have scrobbled from other players.</p>
+
+  <h3>Discord Rich Presence</h3>
+  <p>Make sure Discord is running on your Mac, then enable Discord integration in songtide's settings. Your Discord profile will then display the track you are listening to, updating automatically as songs change. If you prefer to keep your listening private, simply leave this option off.</p>
+
+  <h2>🛠️ Troubleshooting</h2>
+
+  <h3>The app will not open</h3>
+  <p>This is almost always the macOS security prompt described earlier. Allow the app in System Settings under Privacy &amp; Security, then try again. Restarting your Mac once after downloading can also clear up first-launch hiccups.</p>
+
+  <h3>No sound, or the wrong audio device</h3>
+  <p>Check that your Mac's volume is up and the correct output device is selected in System Settings under Sound. Also confirm the volume inside songtide itself is not muted.</p>
+
+  <h3>Music will not load or you are signed out</h3>
+  <p>Check your internet connection first. If you are online, sign out of YouTube Music inside the app and sign back in. This refreshes your session and usually fixes loading issues.</p>
+
+  <h3>Lyrics are missing or out of sync</h3>
+  <p>Lyrics availability depends on the song. Some tracks simply do not have synced lyrics published. If the timing looks slightly off, try stopping the track and starting it again.</p>
+
+  <h3>The menu bar player or widget is not visible</h3>
+  <p>Open the app's settings and confirm both features are turned on. On Macs with a notch or a crowded menu bar, you may need to make room for the extra item.</p>
+
+  <h3>Equalizer changes are not noticeable</h3>
+  <p>Make sure your headphones or speakers are not applying their own sound processing. Many Bluetooth headphones have a companion app with its own equalizer, and two equalizers at once can cancel each other out.</p>
+
+  <h2>❓ Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <h3>Is songtide really free?</h3>
+    <p>Yes. songtide is free and open source. There is no purchase, no subscription for the app itself, and no account to create on the download page.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Do I need a YouTube Music subscription?</h3>
+    <p>songtide is a player for YouTube Music. Whatever you can normally play on YouTube Music is what you will be able to play in the app, depending on your own account.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Will I lose my playlists?</h3>
+    <p>No. songtide plays from your existing YouTube Music account, so your playlists, liked songs, and history stay exactly where they are.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Where do I get updates?</h3>
+    <p>Check the official download page periodically for new versions. Because the project is open source, release updates are published there.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Can I use it on more than one Mac?</h3>
+    <p>You can download and run songtide on any Mac you personally use. Sign in with your account on each one.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Does it work on Windows?</h3>
+    <p>songtide is built as a native Mac application. If you are on a Windows computer, visit the download page and read the information published there before proceeding, so you know what to expect.</p>
+  </div>
+
+  <h2>🔓 Free and Open Source</h2>
+
+  <p>songtide is developed in the open. The full source code is available on GitHub, which means you can see exactly how the app works, report a bug, request a feature, or contribute a fix yourself. Open source also means the project does not depend on ads, tracking, or paid tiers to survive — it exists because people wanted a better way to listen to music on the Mac and built it.</p>
+
+  <p>If you find songtide useful, the most helpful things you can do are simple: star the project on GitHub, share it with a friend who listens to music all day, and report any problems you run into. That feedback is what keeps a small project moving forward.</p>
+
+  <p><a class="btn-primary" href="https://github.com/Markosgabriell38/songtide">⬇ Visit This Link to Download the Application</a></p>
+
+  <footer>
+    <p><strong>songtide</strong> — a native YouTube Music app for Mac, built with SwiftUI. Equalizer, visualizer, synced lyrics, menu bar mini player, widget, Last.fm and Discord integration. Free and open source.</p>
+    <p>Official download: <a href="https://github.com/Markosgabriell38/songtide">https://github.com/Markosgabriell38/songtide</a></p>
+    <p>Topics: discord-rich-presence, equalizer, lastfm, lyrics, macos, macos-app, menubar, music-player, swift, swiftui, visualizer, youtube-music, youtube-music-desktop, youtube-music-player</p>
+  </footer>
+
+</div>
+</body>
+</html>
