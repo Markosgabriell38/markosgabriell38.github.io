@@ -1,2 +1,2 @@
 # varivaristar.github.io
-Supporting seamless calculation on Korea V-league rankings
+Enables effortless calculation of Korean V-League standings
